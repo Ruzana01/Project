@@ -16,6 +16,7 @@
 // });
 
 
+
 // Для ИИН
 const input = document.getElementById('gmail_input_iin');
 const button = document.getElementById('gmail_button_iin');
@@ -33,3 +34,96 @@ button.addEventListener('click', () => {
         result.style.color = "#800000";
     }
 });
+// 990101300001
+
+
+
+//движение квадрата по квадрату
+const parentBlock = document.querySelector('.parent_block')
+const childBlock = document.querySelector('.child_block')
+
+let x = 0
+let y = 0
+
+let directionX = 1;
+let directionY = 0;
+
+const speed = 3;
+
+
+function move(){
+    const maxWidth = parentBlock.offsetWidth - childBlock.offsetWidth
+    const maxHeight = parentBlock.offsetHeight - childBlock.offsetHeight
+
+    x+= directionX*speed
+    y+= directionY*speed
+
+    childBlock.style.left = x + 'px'
+    childBlock.style.top = y + 'px'
+
+    if (x>maxWidth && directionX === 1){
+        directionX = 0
+        directionY = 1
+    }else if (y>=maxHeight && directionY===1){
+        directionX = -1
+        directionY = 0
+    }else if (x<=0 && directionX === -1){
+        directionX = 0;
+        directionY = -1
+    }else if (y<=0 && directionY === -1){
+        directionX = 1
+        directionY = 0
+    }
+    setTimeout(move, 10)
+}
+move()
+
+
+//Секундомер
+let milliseconds = 0;
+let intervalId;
+let running = false;
+
+function updateTimer() {
+    milliseconds++;
+    
+    // Рассчитываем минуты, секунды и миллисекунды
+    const minutes = Math.floor(milliseconds / 6000); // 6000 = 60 сек * 100 десятых долей
+    const seconds = Math.floor((milliseconds % 6000) / 100);
+    const tenths = milliseconds % 100;
+    
+    // Обновляем все элементы
+    document.getElementById('minutesS').innerText = minutes.toString().padStart(2, '0');
+    document.getElementById('secondsS').innerText = seconds.toString().padStart(2, '0');
+    document.getElementById('ml-secondsS').innerText = tenths.toString().padStart(2, '0');
+}
+
+// Функция сброса таймера
+function resetTimer() {
+    milliseconds = 0;
+    document.getElementById('minutesS').innerText = '00';
+    document.getElementById('secondsS').innerText = '00';
+    document.getElementById('ml-secondsS').innerText = '00';
+    
+    if (running) {
+        clearInterval(intervalId);
+        running = false;
+    }
+}
+
+// Обработчики событий
+document.getElementById('start').addEventListener('click', function() {
+    if (!running) {
+        intervalId = setInterval(updateTimer, 10); // 10ms = 0.01 секунды
+        running = true;
+    }
+});
+
+document.getElementById('stop').addEventListener('click', function() {
+    if (running) {
+        clearInterval(intervalId);
+        running = false;
+    }
+});
+
+document.getElementById('reset').addEventListener('click', resetTimer);

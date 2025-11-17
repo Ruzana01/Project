@@ -19,18 +19,18 @@ body {
     height: 50px;
     font-size: 20px;
     cursor: pointer;
-    border: 2px solid #C71585;
-    background: #FF69B4;
+    border: #DC6CA5;
+    background: #B62C73;
     color: white;
     border-radius: 8px;
 }
 
 .btn:hover {
-    background: #800080;
+    background: #8D2259;
 }
 
 .btn:active {
-    background: #800080;
+    background: #8D2259;
     border: 2px solid var(--orange);
 }
 
@@ -77,7 +77,7 @@ h4 {
 }
 
 strong {
-    color: #000080;
+    color: #e2c456;
 }
 
 label {

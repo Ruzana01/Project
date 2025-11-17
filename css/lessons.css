@@ -2,7 +2,7 @@
 /* PHONE CHECKER */
 
 .phone_block {
-    background: #C71585;
+    background: #501733;
     padding: 100px 0;
 }
 
@@ -30,7 +30,7 @@
 /* TAB SLIDER */
 
 .tab_slider {
-    background: #C71585;
+    background: #501733;
     padding: 100px ;
 }
 
@@ -99,7 +99,7 @@
 /*------CARD SWITCHER------*/
 
 .card_switcher {
-    background-color: #C71585;
+    background-color: #501733;
     padding: 100px 0;
 }
 
@@ -138,7 +138,7 @@
 
 .converter {
     padding: 100px 0;
-    background-color: #C71585;
+    background-color: #501733;
 }
 
 .inner_converter {
@@ -159,7 +159,7 @@
 
 .weather {
     padding: 100px 0;
-    background-color: #C71585;
+    background-color: #501733;
 }
 
 .inner_weather > div {

@@ -75,3 +75,10 @@ prev.onclick = () => {
 }
 
 autoSlider(index)
+
+
+// Partfolio
+
+document.getElementById("clickMe").addEventListener("click", function(){
+    window.open("./portfolio/index.html")
+})
